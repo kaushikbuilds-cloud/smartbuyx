@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SmartBuyX — AI Commerce + Construction",
+    name: "SmartBuyX — Your shop, online",
     short_name: "SmartBuyX",
-    description: "India's AI-powered commerce and construction super-app.",
+    description: "Give your shop its own online storefront.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

@@ -38,10 +38,10 @@ export default function OpengraphImage() {
           <span style={{ color: "white", fontSize: 72, fontWeight: 800, letterSpacing: -1 }}>SmartBuyX</span>
         </div>
         <span style={{ color: "white", fontSize: 34, opacity: 0.92, textAlign: "center", maxWidth: 900 }}>
-          India&apos;s AI Commerce + Construction Super-App
+          Your shop, online in minutes
         </span>
         <span style={{ color: "white", fontSize: 24, opacity: 0.75, marginTop: 16 }}>
-          Shop. Build. Create. All in one place.
+          A hosted storefront page for every shop, starting at ₹299/month
         </span>
       </div>
     ),

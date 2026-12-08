@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dashboard/", "/api/", "/checkout", "/cart", "/orders/"],
+        disallow: ["/dashboard/", "/admin/", "/api/", "/onboarding/"],
       },
     ],
     sitemap: "https://smartbuyx.in/sitemap.xml",
