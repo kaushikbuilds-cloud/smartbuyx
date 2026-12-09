@@ -12,9 +12,11 @@ export type ActionState = { error?: string } | null;
 // createShop() runs next in /onboarding/shop-details -- a shop and its
 // subscription are created together so one never exists without the other.
 //
-// Razorpay Subscriptions wiring (creating the actual subscription object and
-// charging after the trial) is Phase 2; Phase 1 just starts the trial clock
-// so a shop owner can get through onboarding and list products immediately.
+// No payment happens here -- PayU has no self-serve recurring-subscription
+// object to create up front, so Phase 1 just starts the trial clock. The
+// first real charge happens when the shop owner pays via /dashboard/billing
+// (see features/billing/), either once the trial ends or whenever they
+// choose to renew early.
 export async function choosePlan(planId: string): Promise<ActionState> {
   const { userId } = await requireUser();
 

@@ -1,5 +1,5 @@
 {
   "crons": [
-    { "path": "/api/cron/expire-orders", "schedule": "0 3 * * *" }
+    { "path": "/api/cron/billing-sweep", "schedule": "0 3 * * *" }
   ]
 }

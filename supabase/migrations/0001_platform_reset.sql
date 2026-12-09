@@ -76,7 +76,6 @@ create table subscriptions (
   id uuid primary key default gen_random_uuid(),
   shop_id uuid not null references shops(id) on delete cascade,
   plan_id text not null references plans(id),
-  razorpay_sub_id text unique,
   status text not null default 'trialing' check (status in ('trialing', 'active', 'past_due', 'grace', 'cancelled')),
   trial_ends_at timestamptz,
   current_period_end timestamptz,
@@ -143,11 +142,17 @@ create table support_tickets (
 );
 create index on support_tickets (status);
 
+-- PayU is a hosted/redirect checkout with no native recurring-subscription
+-- API (unlike Razorpay Subscriptions) -- billing is "manual recurring": the
+-- shop owner (or a reminder email/WhatsApp, not built in Phase 1) triggers a
+-- PayU payment each cycle via /billing/pay/[paymentId], which extends
+-- subscriptions.current_period_end by one month on success. See
+-- features/billing/ and api/payu/.
 create table payments (
   id uuid primary key default gen_random_uuid(),
   subscription_id uuid references subscriptions(id) on delete set null,
-  razorpay_event_id text unique,                 -- idempotency key for webhook replays
-  razorpay_payment_id text,
+  payu_txnid text unique,                        -- idempotency key; also the hash-verification identity
+  payu_mihpayid text,
   amount_paise int,
   status text,
   raw jsonb,
